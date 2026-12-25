@@ -2,6 +2,34 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<!--pwgate--><script>
+(function(){
+var K='shogibook_pw_ok',H=100966420,d=document.documentElement;
+if(location.protocol==='file:')return;
+try{if(localStorage.getItem(K)==='1')return}catch(e){}
+var st=document.createElement('style');
+st.textContent='html.pwlock body{visibility:hidden!important}'+
+'#pwgate{position:fixed;inset:0;z-index:2147483647;background:#1b1f27;color:#e8ecf3;display:flex;align-items:center;justify-content:center;visibility:visible;font-family:sans-serif}'+
+'#pwgate form{display:flex;flex-direction:column;gap:12px;width:min(280px,80vw);text-align:center}'+
+'#pwgate input,#pwgate button{font-size:18px;padding:10px;border-radius:10px;border:1px solid #4a5263;text-align:center}'+
+'#pwgate input{background:#fff;color:#000}#pwgate button{background:#39414f;color:#e8ecf3}'+
+'#pwgate p{min-height:1.4em;margin:0;color:#ff9a9a}';
+(document.head||d).appendChild(st);
+d.classList.add('pwlock');
+var g=document.createElement('div');g.id='pwgate';
+g.innerHTML='<form><div>パスワードを入力してください</div><input type="password" inputmode="numeric" autocomplete="off" aria-label="パスワード"><button type="submit">開く</button><p></p></form>';
+['keydown','keyup','keypress'].forEach(function(t){g.addEventListener(t,function(e){e.stopPropagation()})});
+g.querySelector('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var i=g.querySelector('input'),v=i.value.trim(),h=0x811c9dc5;
+  for(var n=0;n<v.length;n++)h=Math.imul(h^v.charCodeAt(n),0x01000193)>>>0;
+  if(h!==H){g.querySelector('p').textContent='パスワードが違います';i.value='';i.focus();return}
+  try{localStorage.setItem(K,'1')}catch(x){}
+  d.classList.remove('pwlock');g.remove();
+});
+d.appendChild(g);
+})();
+</script><!--/pwgate-->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
